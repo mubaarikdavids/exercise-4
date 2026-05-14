@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrbanStore | Shop</title>
+  <link rel="shortcut icon" href="box.png" type="image/png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    .search-filter-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .search-filter-card .form-control {
+      background: transparent;
+      border: 0;
+      color: #f8f9fa;
+      box-shadow: none;
+    }
+
+    .search-filter-card .form-control:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    .search-filter-card .input-group-text {
+      background: rgba(255, 255, 255, 0.06);
+      border: 0;
+      color: #ffc107;
+    }
+
+    .filter-btn {
+      min-width: 90px;
+      border-radius: 999px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background-color: #ffc107;
+      color: #0d0d0d;
+      border-color: transparent;
+      box-shadow: 0 8px 24px rgba(255, 193, 7, 0.24);
+    }
+
+    #productSearch::placeholder {
+      color: rgba(248, 249, 250, 0.65);
+    }
+  </style>
+</head>
+
+<body class="bg-dark text-light d-flex flex-column min-vh-100">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top border-bottom border-secondary border-opacity-25 shadow"
+    style="background: rgba(5,10,20,0.85); backdrop-filter: blur(14px);">
+    <div class="container">
+
+      <a class="navbar-brand fw-bold fs-3 text-uppercase" href="index.html">
+        <i class="bi bi-box-seam-fill text-warning"></i> UrbanStore
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarProducts">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarProducts">
+        <ul class="navbar-nav ms-auto gap-3">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="products.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+
+  <main class="container py-5 flex-grow-1">
+
+    <div class="text-center mb-4">
+      <h1 class="display-4 fw-bold">UrbanStore Collection</h1>
+      <p class="text-light text-opacity-75">
+        Discover premium essentials designed for style, comfort, and everyday performance.
+      </p>
+    </div>
+
+    <div class="row gy-3 align-items-end mb-4 mt-4 search-filter-card">
+      <div class="col-md-6">
+        <div class="input-group rounded-pill overflow-hidden shadow-sm">
+          <span class="input-group-text bg-secondary bg-opacity-25 border-0 text-warning"><i
+              class="bi bi-search"></i></span>
+          <input id="productSearch" type="search" class="form-control bg-black bg-opacity-50 border-0 text-light"
+            placeholder="Search products..." aria-label="Search products">
+        </div>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <div class="btn-group" role="group" aria-label="Product Filters">
+          <button type="button" class="btn btn-outline-light btn-sm filter-btn active" data-filter="all">All</button>
+          <button type="button" class="btn btn-outline-light btn-sm filter-btn" data-filter="Apparel">Apparel</button>
+          <button type="button" class="btn btn-outline-light btn-sm filter-btn"
+            data-filter="Wearables">Wearables</button>
+          <button type="button" class="btn btn-outline-light btn-sm filter-btn" data-filter="Gear">Gear</button>
+          <button type="button" class="btn btn-outline-light btn-sm filter-btn" data-filter="Audio">Audio</button>
+          <button type="button" class="btn btn-outline-light btn-sm filter-btn" data-filter="Home">Home</button>
+          <button type="button" class="btn btn-outline-light btn-sm filter-btn"
+            data-filter="Accessories">Accessories</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4" data-search-container>
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-category="Apparel" data-name="Aero Linen Shirt">
+        <div
+          class="card h-100 bg-black bg-opacity-50 border border-light border-opacity-10 shadow-lg rounded-5 overflow-hidden">
+
+          <img
+            src="https://d3lc44byil53r.cloudfront.net/sites/files/aforarcade/images/products/202604/kip_gingham_linen_aero_shirt_in_mustard_1.jpg"
+            class="card-img-top" style="height:280px; object-fit:cover;">
+
+          <div class="card-body">
+
+            <h5 class="fw-bold text-warning">Aero Linen Shirt</h5>
+
+            <p class="small text-light text-opacity-75">
+              Breathable everyday shirt with a soft relaxed fit and refined finish.
+            </p>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 text-warning fw-bold mb-0">R379.00</span>
+
+              <button class="btn btn-warning btn-sm rounded-pill fw-semibold px-3">
+                Buy Now
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-category="Apparel" data-name="Lumen Track Jacket">
+        <div
+          class="card h-100 bg-black bg-opacity-50 border border-light border-opacity-10 shadow-lg rounded-5 overflow-hidden">
+
+          <img src="https://cdn.shopify.com/s/files/1/1078/8124/files/PRODUCTNAMEFront.jpg?v=1754044072"
+            class="card-img-top" style="height:280px; object-fit:cover;">
+
+          <div class="card-body">
+
+            <h5 class="fw-bold text-warning">Lumen Track Jacket</h5>
+
+            <p class="small text-light text-opacity-75">
+              Lightweight performance jacket with reflective accents for city runs.
+            </p>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 text-warning fw-bold mb-0">R599.00</span>
+
+              <button class="btn btn-warning btn-sm rounded-pill fw-semibold px-3">
+                Buy Now
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-category="Wearables" data-name="Nova Smartwatch">
+        <div
+          class="card h-100 bg-black bg-opacity-50 border border-light border-opacity-10 shadow-lg rounded-5 overflow-hidden">
+
+          <img src="https://zerolifestyle.co/cdn/shop/files/Dark-Black.webp?v=1705740899&width=1200"
+            class="card-img-top" style="height:280px; object-fit:cover;">
+
+          <div class="card-body">
+
+            <h5 class="fw-bold text-warning">Nova Smartwatch</h5>
+
+            <p class="small text-light text-opacity-75">
+              Smooth touchscreen wearable with health tracking and premium finishes.
+            </p>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 text-warning fw-bold mb-0">R1,299.00</span>
+
+              <button class="btn btn-warning btn-sm rounded-pill fw-semibold px-3">
+                Buy Now
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-category="Gear" data-name="Solace Travel Backpack">
+        <div
+          class="card h-100 bg-black bg-opacity-50 border border-light border-opacity-10 shadow-lg rounded-5 overflow-hidden">
+
+          <img src="https://eu.wardow.com/cdn/shop/files/5060368841986_G01.jpg?v=1768924081&width=780"
+            class="card-img-top" style="height:280px; object-fit:cover;">
+
+          <div class="card-body">
+
+            <h5 class="fw-bold text-warning">Solace Travel Backpack</h5>
+
+            <p class="small text-light text-opacity-75">
+              Durable commuter pack with smart compartments and weather protection.
+            </p>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 text-warning fw-bold mb-0">R799.00</span>
+
+              <button class="btn btn-warning btn-sm rounded-pill fw-semibold px-3">
+                Buy Now
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-category="Audio" data-name="Auro Wireless Earbuds">
+        <div
+          class="card h-100 bg-black bg-opacity-50 border border-light border-opacity-10 shadow-lg rounded-5 overflow-hidden">
+
+          <img src="https://fills.in/cdn/shop/files/Olivlifedatacableset_55.jpg?v=1748416898" class="card-img-top"
+            style="height:280px; object-fit:cover;">
+
+          <div class="card-body">
+
+            <h5 class="fw-bold text-warning">Auro Wireless Earbuds</h5>
+
+            <p class="small text-light text-opacity-75">
+              Crisp sound, noise isolation, and a sleek charging case for travel.
+            </p>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 text-warning fw-bold mb-0">R449.00</span>
+
+              <button class="btn btn-warning btn-sm rounded-pill fw-semibold px-3">
+                Buy Now
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-category="Home" data-name="Vela Ceramic Lamp">
+        <div
+          class="card h-100 bg-black bg-opacity-50 border border-light border-opacity-10 shadow-lg rounded-5 overflow-hidden">
+
+          <img src="https://ahmeds.co.za/cdn/shop/files/tablelampsTL832.png?v=1730900250&width=720" class="card-img-top"
+            style="height:280px; object-fit:cover;">
+
+          <div class="card-body">
+
+            <h5 class="fw-bold text-warning">Vela Ceramic Lamp</h5>
+
+            <p class="small text-light text-opacity-75">
+              Soft ambient lighting with a matte ceramic finish for modern interiors.
+            </p>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 text-warning fw-bold mb-0">R349.00</span>
+
+              <button class="btn btn-warning btn-sm rounded-pill fw-semibold px-3">
+                Buy Now
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-category="Accessories" data-name="Atlas Minimal Wallet">
+        <div
+          class="card h-100 bg-black bg-opacity-50 border border-light border-opacity-10 shadow-lg rounded-5 overflow-hidden">
+
+          <img
+            src="https://atlas-bespoke.com/cdn/shop/files/ATLAS_BESPOKE_BROWN_LEATHER_ZIP-WALLET.jpg?v=1772130534&width=1920"
+            class="card-img-top" style="height:280px; object-fit:cover;">
+
+          <div class="card-body">
+
+            <h5 class="fw-bold text-warning">Atlas Minimal Wallet</h5>
+
+            <p class="small text-light text-opacity-75">
+              Slim RFID-blocking wallet with rich leather texture and quick access.
+            </p>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 text-warning fw-bold mb-0">R199.00</span>
+
+              <button class="btn btn-warning btn-sm rounded-pill fw-semibold px-3">
+                Buy Now
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-category="Wearables" data-name="Pulse Fitness Band">
+        <div
+          class="card h-100 bg-black bg-opacity-50 border border-light border-opacity-10 shadow-lg rounded-5 overflow-hidden">
+
+          <img
+            src="https://shopnep.com/wp-content/uploads/2018/12/PTron-Pulse-Fitness-Activity-Tracker-Watch-Band-With-Heart-Rate-For-All-Smartphones-Black.jpg"
+            class="card-img-top" style="height:280px; object-fit:cover;">
+
+          <div class="card-body">
+
+            <h5 class="fw-bold text-warning">Pulse Fitness Band</h5>
+
+            <p class="small text-light text-opacity-75">
+              Sleek daily tracker with sleep analytics and workout insights.
+            </p>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 text-warning fw-bold mb-0">R999.00</span>
+
+              <button class="btn btn-warning btn-sm rounded-pill fw-semibold px-3">
+                Buy Now
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-category="Gear" data-name="Carbon Tech Backpack">
+        <div
+          class="card h-100 bg-black bg-opacity-50 border border-light border-opacity-10 shadow-lg rounded-5 overflow-hidden">
+
+          <img src="https://vesselgolf.com/cdn/shop/files/PrimeX-Carbon1.jpg?v=1773937678&width=1024"
+            class="card-img-top" style="height:280px; object-fit:cover;">
+
+          <div class="card-body">
+
+            <h5 class="fw-bold text-warning">Carbon Tech Backpack</h5>
+
+            <p class="small text-light text-opacity-75">
+              Streamlined commuter bag with protected laptop storage and utility pockets.
+            </p>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 text-warning fw-bold mb-0">R899.00</span>
+
+              <button class="btn btn-warning btn-sm rounded-pill fw-semibold px-3">
+                Buy Now
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-5 border-top border-secondary border-opacity-25 mt-5" style="background:#050b16;">
+
+    <div class="container text-center">
+
+      <h4 class="fw-bold mb-3">
+        <i class="bi bi-box-seam-fill text-warning"></i> UrbanStore
+      </h4>
+
+      <p class="text-light text-opacity-50">
+        Modern essentials built for everyday living.
+      </p>
+
+      <hr class="border-secondary border-opacity-25 my-4">
+
+      <p class="small text-light text-opacity-50 mb-0">
+        © 2026 UrbanStore. All rights reserved.
+      </p>
+
+    </div>
+
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    AOS.init({
+      once: true
+    });
+
+    const searchInput = document.getElementById('productSearch');
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const productCards = document.querySelectorAll('[data-category]');
+
+    function updateFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      const activeFilter = document.querySelector('[data-filter].active')?.dataset.filter || 'all';
+
+      productCards.forEach(card => {
+        const cardName = card.dataset.name.toLowerCase();
+        const cardCategory = card.dataset.category.toLowerCase();
+        const cardText = card.querySelector('.card-body p').textContent.toLowerCase();
+
+        const matchesSearch = !query || cardName.includes(query) || cardText.includes(query);
+        const matchesCategory = activeFilter === 'all' || cardCategory === activeFilter.toLowerCase();
+
+        card.style.display = matchesSearch && matchesCategory ? '' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', updateFilters);
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        updateFilters();
+      });
+    });
+  </script>
+
+</body>
+
+</html>
